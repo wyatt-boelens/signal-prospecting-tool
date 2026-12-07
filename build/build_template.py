@@ -47,7 +47,7 @@ rows = [
     ("Every signal the tool finds, what happened after outreach, and which signals work. The rules live in SPEC.md in your Claude Project.", ""),
     ("", ""),
     ("Tab", "What it holds / who edits"),
-    ("Log", "One row per signal hit. Claude fills A-N and W. The rep fills O (approve), Q (date sent), R-U (results). H, M and X-Z calculate themselves."),
+    ("Log", "One row per signal hit. Claude fills A-N, P (task created), Q (date sent, after confirming the send in your Gmail Sent folder) and W. The rep fills O (approve) and R-U (results). H, M and X-Z calculate themselves."),
     ("Signals", "The signal library: definition, Active (Y/N), why it means 'now', who to contact, freshness, detection method, mapped angle. Admin only."),
     ("Scoreboard", "Hit rate and status per signal, kill rule, stage thresholds. Blue cells are inputs."),
     ("Claims", "Approved claim wording for your product. Only Confirmed rows are used in copy."),
@@ -57,8 +57,9 @@ rows = [
     ("Weekly routine", ""),
     ("1. Run", "Paste the run prompt (prompts/weekly-run.md) into Claude."),
     ("2. Approve", "Set Approved (O) to Y or N for your rows. Nothing is sent without Y."),
-    ("3. Send", "Claude creates Apollo tasks for Y rows. Send them, then fill Date sent (Q)."),
-    ("4. Results", "After 14+ days, run the results prompt or fill R and S from the reply text."),
+    ("3. Send", "Claude creates Apollo tasks for Y rows. Send them from your own inbox."),
+    ("4. Confirm", "Run the confirm-sends prompt. Claude checks your Gmail Sent folder, fills Date sent (Q) for each send it finds, then adds that contact to the touched list. A task you skip stays off the list."),
+    ("5. Results", "After 14+ days, run the results prompt or fill R and S from the reply text."),
 ]
 for r in rows:
     sh.append(r)
@@ -76,7 +77,7 @@ for row in sh.iter_rows():
 log = wb.create_sheet("Log")
 cols = ["Date found", "Account", "Domain", "Signal ID", "What happened (fact only)", "Source URL",
         "Original publish date", "Days old", "Contact", "Title", "Persona", "Est. revenue ($)", "Stage",
-        "Suggested opener", "Approved (Y/N)", "Apollo task created", "Date sent", "Reply type",
+        "Suggested opener", "Approved (Y/N)", "Apollo task created", "Date sent (confirmed in Gmail Sent)", "Reply type",
         "Meeting booked (Y/N)", "Won (Y/N)", "Live (Y/N)", "Notes", "Rep",
         "Signal (from library)", "Mapped angle (from library)", "Within freshness window?"]
 header(log, cols)
